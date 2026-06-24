@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Victoria Halipa | Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Importation Inter : Regular (400), Medium (500) et Italic -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- ================= PAGE D'ACCUEIL ================= -->
+    <header class="site-header">
+        <h1 class="brand-name">Victoria Halipa</h1>
+    </header>
+
+    <section class="intro-bio">
+        <p>Graphiste basée à Montréal, diplômée en design graphique de l’École de design de l’UQAM et d’une formation collégiale en graphisme, spécialisée en édition, branding et design web.</p>
+        <p>Je m’intéresse à la typographie, à la hiérarchie de l’information et à la structure. Organisée, responsable et ouverte, je crée des projets beaux et efficaces. Pour moi, le design, c’est jouer avec la matière pour faire naître du sens.</p>
+    </section>
+
+    <!-- LIENS EN MEDIUM (500) -->
+    <nav class="main-links">
+        <a href="mailto:halipavictoria8@gmail.com">halipavictoria8@gmail.com</a>
+        <a href="https://www.instagram.com/victoriahalipa?igsh=MXFzeWtjczEyNG5vcw%3D%3D&utm_source=qr" target="_blank">Instagram</a>
+        <a href="https://www.linkedin.com/in/victoria-halipa-5209a3370/" target="_blank">LinkedIn</a>
+        <a href="#">Mon parcours</a>
+    </nav>
+
+    <main class="grid">
+        <div class="card" onclick="openProject(1)">
+            <div class="square-black"></div>
+            <div class="meta-row">
+                <span class="num">01</span>
+                <div class="meta-txt">
+                    <p><i>Point par point.</i></p>
+                    <p><i>Typographie en construction</i></p>
+                    <p>2026</p>
+                    <p class="gray-cat">(Édition+web)</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ================= PAGE DESCRIPTION PROJET 01 ================= -->
+    <div id="project-1" class="overlay bg-creme">
+        <button class="close-x" onclick="closeProject()"></button>
+        
+        <div class="overlay-scroll">
+            
+            <header class="project-header with-margin">
+                <div class="header-grid">
+                    <span class="num">01</span>
+                    <div class="meta-txt">
+                        <p><i>Point par point.</i></p>
+                        <p><i>Typographie en construction</i></p>
+                        <p>2026</p>
+                        <p class="gray-cat">(Édition+web)</p>
+                    </div>
+                </div>
+            </header>
+
+            <div class="description-text with-margin">
+                <p><i>Point par point. Typographie en construction</i> explore la typographie comme un geste textile. Inspiré de la broderie, le livre dévoile comment une forme apparaît par la répétition de gestes simples.</p>
+                <p>Dix variations d'un même alphabet, issues d'un système génératif par code, illustrent ce principe de construction. Chaque lettre se construit point par point, rendant visible le processus de création et met en lumière la richesse d'une forme qui naît de l'accumulation.</p>
+            </div>
+
+            <div class="project-images">
+                <div class="square-black full-width"></div>
+                <div class="square-black full-width"></div>
+                <div class="square-black full-width"></div>
+                <div class="square-black full-width"></div>
+            </div>
+
+            <div class="project-bottom with-margin">
+                <p class="credits">Ce projet a été réalisé à l’école de design de l’UQAM dans le cadre du cours Typographie et Éditions sous la tutelle de Sophie Auger.</p>
+                
+                <div class="nav-arrow-container">
+                    <button class="arrow-chevron" onclick="openProject(2)">
+                        <svg viewBox="0 0 30 60">
+                            <polyline points="5,10 30,30 5,50" fill="none" stroke="black" stroke-width="1.2" stroke-linejoin="miter" stroke-linecap="butt" />
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="footer-id">
+                    <h1 class="brand-name">Victoria Halipa</h1>
+                    <div class="sub-job">(édition, branding et design web)</div>
+                    <nav class="main-links footer-links">
+                        <a href="mailto:halipavictoria8@gmail.com">halipavictoria8@gmail.com</a>
+                        <a href="https://www.instagram.com/victoriahalipa?igsh=MXFzeWtjczEyNG5vcw%3D%3D&utm_source=qr" target="_blank">Instagram</a>
+                        <a href="https://www.linkedin.com/in/victoria-halipa-5209a3370/" target="_blank">LinkedIn</a>
+                        <a href="#">Mon parcours</a>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openProject(id) {
+            document.getElementById('project-' + id).classList.add('active');
+            document.body.style.overflow = 'hidden';
+            history.pushState({project: id}, "");
+        }
+        function closeProject() {
+            document.querySelectorAll('.overlay').forEach(el => el.classList.remove('active'));
+            document.body.style.overflow = 'auto';
+            if(history.state && history.state.project) history.back();
+        }
+        window.onpopstate = () => closeProject();
+    </script>
+</body>
+</html>
